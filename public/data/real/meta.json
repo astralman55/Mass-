@@ -1,0 +1,46 @@
+{
+  "builtAt": "2026-11-29T05:23:09.538Z",
+  "sources": {
+    "fetchedAt": "2026-11-29T05:21:45.501Z",
+    "bbox": [
+      -117.8,
+      32.5,
+      -116,
+      33.6
+    ],
+    "sources": {
+      "hftd": {
+        "url": "https://services2.arcgis.com/VofPZYDe2pLxSP5G/ArcGIS/rest/services/CPUC_High_Fire_Threat_District/FeatureServer/0",
+        "where": "1=1",
+        "outFields": "HFTD",
+        "offset": 0.0002
+      },
+      "sdge-territory": {
+        "url": "https://services3.arcgis.com/bWPjFyq029ChCGur/arcgis/rest/services/ElectricLoadServingEntities_IOU_POU/FeatureServer/0",
+        "where": "Acronym='SDG&E'",
+        "outFields": "Acronym,Utility",
+        "offset": 0.0005,
+        "noBbox": true
+      },
+      "zipcodes": {
+        "url": "https://gis-public.sandiegocounty.gov/arcgis/rest/services/sdep_warehouse/ZIPCODE/FeatureServer/0",
+        "where": "1=1",
+        "outFields": "ZIP,COMMUNITY",
+        "offset": 0.0002
+      },
+      "psps": {
+        "url": "https://services2.arcgis.com/VofPZYDe2pLxSP5G/ArcGIS/rest/services/Consolidated_PSPS_Map20221231_gdb/FeatureServer/0",
+        "where": "IOU LIKE '%SDG%'",
+        "outFields": "EventName,FirstDateofPOC,IOU,DeEnergizationStartDate,FullRestorationDate,De_Energization,CustomerDeEnergized",
+        "offset": 0.0002
+      }
+    }
+  },
+  "notes": [
+    "HFTD: CPUC Fire-Threat Map v3 (Tier 2/3), clipped to the SDG&E territory.",
+    "SDG&E territory: California Energy Commission, boundaries approximate.",
+    "ZIP codes: SanGIS (approximate USPS areas).",
+    "PSPS: CPUC consolidated PSPS event map, de-energized areas since Oct 2021. Dates are day-level, so durations are calendar days, not hours.",
+    "High-Pain Zones: HFTD Tier 3 intersected with PSPS de-energized areas. A proxy until circuit-level overhead/underground data is available."
+  ]
+}
