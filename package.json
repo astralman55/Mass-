@@ -9,7 +9,7 @@
     "lint": "eslint",
     "postinstall": "node scripts/copy-maplibre-worker.mjs",
     "data:mock": "node scripts/generate-mock-data.mjs",
-    "prebuild": "node scripts/fetch-real-data.mjs && mkdir -p public/data-raw && cp data-raw/*.geojson data-raw/SOURCES.json public/data-raw/"
+    "prebuild": "node scripts/fetch-real-data.mjs && mkdir -p public/data-raw && cp data-raw/* public/data-raw/ && node -e \"const fs=require(\\\"fs\\\");const o={};for(const f of fs.readdirSync(\\\"data-raw\\\"))o[f]=JSON.parse(fs.readFileSync(\\\"data-raw/\\\"+f));fs.writeFileSync(\\\"public/data-raw/bundle.json\\\",JSON.stringify(o))\""
   },
   "dependencies": {
     "@turf/turf": "^7.4.0",
